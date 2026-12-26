@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<title>Deals</title>
+<style>
+:root{--bg:#f6f4f0;--card:#fff;--ink:#1a1a1a;--mute:#5f6168;--faint:#e7e4de;--chip:#ece9e3;--accent:#d6411e;--accentink:#fff;--good:#0b7a43;--goodbg:#e2f3e9;--warn:#8a5200;--warnbg:#fbefd9;--drop:#1d4fd8;--focus:#1d4fd8;--shadow:0 1px 2px rgb(0 0 0/.06),0 4px 14px rgb(0 0 0/.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--card:#1c1c1e;--ink:#f2f2f2;--mute:#a3a5ab;--faint:#2c2c2e;--chip:#2a2a2c;--accent:#ff6a45;--accentink:#1a0a05;--good:#5ad38f;--goodbg:#12301f;--warn:#f5c060;--warnbg:#3a2a0c;--drop:#8fb0ff;--focus:#8fb0ff;--shadow:0 1px 2px rgb(0 0 0/.4)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+::selection{background:var(--accent);color:var(--accentink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button,select,input{font:inherit;color:inherit}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 14px 0;box-shadow:0 1px 0 var(--faint)}
+header>*{max-width:1076px;margin-left:auto;margin-right:auto}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+h1{font-size:22px;letter-spacing:-.02em;margin:0}
+.status{font-size:12.5px;color:var(--mute)}
+.search{position:relative}
+.box{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--faint);border-radius:12px;padding:0 6px 0 12px;height:44px;box-shadow:var(--shadow)}
+.box:focus-within{border-color:var(--focus)}
+.box svg{color:var(--mute)}
+.box input{flex:1;min-width:0;border:0;background:none;outline:none;height:100%;font-size:16px;caret-color:var(--accent)}
+.box input::placeholder{color:var(--mute)}
+.box input::-webkit-search-cancel-button{display:none}
+.iconbtn{border:0;background:none;padding:8px;border-radius:8px;display:grid;place-items:center;color:var(--mute);cursor:pointer}
+.sugg{position:absolute;left:0;right:0;top:50px;background:var(--card);border:1px solid var(--faint);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.15);list-style:none;margin:0;padding:6px;max-height:min(60vh,420px);overflow:auto}
+.sugg li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:8px;cursor:pointer}
+.sugg li[aria-selected=true],.sugg li:hover{background:var(--chip)}
+.sugg b{font-weight:700}
+.sugg .n{font-size:12.5px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sugg .none{color:var(--mute);cursor:default}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--faint);background:var(--card);padding:7px 12px;border-radius:999px;font-size:13.5px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.tab span{color:var(--mute);font-variant-numeric:tabular-nums}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-pressed=true] span{color:inherit;opacity:.7}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 4px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.count{font-size:13px;color:var(--mute)}
+.picked{display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:5px 8px 5px 12px;font-size:13px;font-weight:600;cursor:pointer;margin-right:8px}
+.picked svg{width:14px;height:14px}
+.sort{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.sort select{border:1px solid var(--faint);background:var(--card);border-radius:8px;padding:6px 8px;font-size:13px}
+
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:8px 12px 24px;max-width:1100px;margin:0 auto}
+.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);color:inherit;text-decoration:none;display:flex;flex-direction:column;position:relative;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.card:active{transform:scale(.98)}
+.pic{aspect-ratio:1;background:var(--chip);position:relative;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.off{position:absolute;left:8px;top:8px;background:var(--accent);color:var(--accentink);font-weight:800;font-size:13px;padding:3px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+.off.soft{background:var(--card);color:var(--ink)}
+.hide{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgb(0 0 0/.45);color:#fff;display:grid;place-items:center;cursor:pointer}
+.hide svg{width:16px;height:16px}
+.src{position:absolute;left:8px;bottom:8px;background:rgb(0 0 0/.55);color:#fff;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:6px}
+.info{padding:9px 10px 11px;display:flex;flex-direction:column;gap:3px;flex:1}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price b{font-size:19px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.was{font-size:13px;color:var(--mute);text-decoration:line-through;font-variant-numeric:tabular-nums}
+.t{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.norm{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.norm.good{color:var(--good);font-weight:600}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.tag{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--chip);color:var(--mute)}
+.tag.trade{background:var(--warnbg);color:var(--warn)}
+.tag.drop{color:var(--drop)}
+.tag.alert{background:var(--goodbg);color:var(--good)}
+.m{font-size:12px;color:var(--mute);margin-top:auto;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{grid-column:1/-1;color:var(--mute);text-align:center;padding:48px 20px}
+.empty button{margin-top:10px;border:1px solid var(--faint);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style></head><body>
+<header>
+  <div class="top"><h1>Deals</h1><span class="status" id="status" aria-live="polite">Loading…</span></div>
+  <div class="search">
+    <div class="box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search: 3090, P40, DDR5…" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" aria-label="Search models">
+      <button class="iconbtn" id="clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <ul class="sugg" id="sugg" role="listbox" aria-label="Models" hidden></ul>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Groups"></nav>
+</header>
+<div class="bar">
+  <div><span id="picked"></span><span class="count" id="count"></span></div>
+  <label class="sort">Sort
+    <select id="sort">
+      <option value="new">Newest</option><option value="off">Biggest discount</option>
+      <option value="low">Price: low to high</option><option value="high">Price: high to low</option>
+    </select></label>
+</div>
+<main id="list" aria-live="polite"></main>
+<script>
+// ---- backend (website: encrypted file, see publish.py)
+const OFFLINE = "Can't load the deals. Check your internet connection.";
+async function decrypt(buf, pass) {      // openssl enc format: "Salted__", 8-byte salt, AES-256-CBC
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt: buf.slice(8, 16), iterations: 600000}, base, 384);
+  const key = await crypto.subtle.importKey("raw", bits.slice(0, 32), "AES-CBC", false, ["decrypt"]);
+  const zip = await crypto.subtle.decrypt({name:"AES-CBC", iv: bits.slice(32)}, key, buf.slice(16));
+  return new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+}
+const hiddenIds = () => JSON.parse(localStorage.getItem("hidden") || "[]");
+const hideOne = async id => localStorage.setItem("hidden", JSON.stringify([...hiddenIds(), id]));
+const showControls = on => document.querySelectorAll("header, .bar").forEach(el => { el.hidden = !on; });
+function askPassword(wrong) {
+  showControls(false);  // tabs and search would redraw over the form
+  return new Promise(done => {
+    document.querySelector("#list").innerHTML = `<form class="empty"><label for="pw">${wrong ? "That password didn't work. Try again." : "Enter the password to see the deals."}</label><br>
+      <input id="pw" type="password" autocomplete="current-password" required style="font-size:16px;margin-top:10px;padding:8px 12px;border:1px solid var(--mute);border-radius:10px;background:var(--card)"> <button>Open</button></form>`;
+    document.querySelector("#list form").onsubmit = e => { e.preventDefault(); const pw = document.querySelector("#pw").value.trim(); showControls(true); document.querySelector("#list").textContent = "Opening…"; done(pw); };
+  });
+}
+let unlocking = null;
+const fetchData = () => unlocking ??= unlock().finally(() => { unlocking = null; });
+async function unlock() {
+  const r = await fetch("data.bin", {cache: "no-store"});
+  if (!r.ok) throw 0;
+  const buf = await r.arrayBuffer();
+  let pass = localStorage.getItem("pass"), wrong = false;
+  for (;;) {
+    pass ||= await askPassword(wrong);
+    try {
+      const d = await decrypt(buf, pass);
+      localStorage.setItem("pass", pass);
+      const hid = new Set(hiddenIds());
+      d.listings = d.listings.filter(l => !hid.has(l.id));
+      return d;
+    } catch { localStorage.removeItem("pass"); pass = ""; wrong = true; }
+  }
+}
+// ---- end backend
+let data = {listings:[], models:[], discount:30}, tab = "deals", model = "", trie = null, active = -1, loaded = 0;
+const $ = s => document.querySelector(s);
+const money = n => "$" + Math.round(n).toLocaleString("en-AU");
+const ago = ts => { const m = (Date.now()/1000 - ts)/60;
+  return m < 60 ? Math.max(1, Math.round(m)) + " min ago" : m < 1440 ? Math.round(m/60) + " h ago" : Math.round(m/1440) + " d ago"; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tokens = s => String(s).toLowerCase().match(/[a-z0-9]+/g) || [];
+const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+// Prefix tree over the words of each model's name and keywords: every node keeps the models below it.
+function buildTrie(models) {
+  const root = {c:{}, m:new Set()};
+  for (const md of models) for (const w of tokens(md.name + " " + md.keys)) {
+    let n = root;
+    for (const ch of w) { n = n.c[ch] ??= {c:{}, m:new Set()}; n.m.add(md.name); }
+  }
+  return root;
+}
+function lookup(q) {           // models where every typed word is the start of one of their words
+  let hit = null;
+  for (const w of tokens(q)) {
+    let n = trie;
+    for (const ch of w) { n = n.c[ch]; if (!n) return []; }
+    hit = hit ? new Set([...hit].filter(x => n.m.has(x))) : new Set(n.m);
+  }
+  return hit ? data.models.map(m => m.name).filter(x => hit.has(x)) : data.models.map(m => m.name);
+}
+
+const TABS = [["deals","Deals"],["all","All"],["drops","Price drops"],["bundle","PC bundles"],["lot","Lots"],["trade","For trade"]];
+const inTab = (l, t) => t === "bundle" ? l.bundle : t === "lot" ? l.lot : t === "trade" ? l.trade :
+  !l.bundle && !l.lot && (t === "all" || (t === "drops" ? !!l.was : !l.trade && (l.alerted || l.below !== null && l.below >= data.discount)));
+
+function textMatch(l, q) {      // free text: every typed word starts a word of the title or model
+  const ws = tokens(q); if (!ws.length) return true;
+  const have = tokens(l.title + " " + l.search);
+  return ws.every(w => have.some(h => h.startsWith(w)));
+}
+
+function scoped() {
+  const q = model ? "" : $("#q").value;
+  return data.listings.filter(l => (!model || l.search === model) && textMatch(l, q));
+}
+
+function render() {
+  const pool = scoped();
+  $("#tabs").innerHTML = TABS.map(([k, label]) =>
+    `<button class="tab" data-k="${k}" aria-pressed="${k === tab}">${label} <span>${pool.filter(l => inTab(l, k)).length}</span></button>`).join("");
+  const sort = $("#sort").value;
+  const items = pool.filter(l => inTab(l, tab)).sort(
+    sort === "off" ? (a, b) => (b.below ?? -999) - (a.below ?? -999) :
+    sort === "low" ? (a, b) => a.price - b.price : sort === "high" ? (a, b) => b.price - a.price :
+    (a, b) => Math.max(b.ts, b.dropped || 0) - Math.max(a.ts, a.dropped || 0));
+  $("#picked").innerHTML = model ? `<button class="picked" id="unpick" aria-label="Show all models">${esc(model)} ${X}</button>` : "";
+  $("#count").textContent = items.length + (items.length === 1 ? " listing" : " listings");
+  $("#list").innerHTML = items.length ? items.map(card).join("") : empty();
+}
+
+function card(l) {
+  const deal = l.below !== null && l.below >= data.discount;
+  const off = l.below > 0 ? `<span class="off ${deal ? "" : "soft"}">−${l.below}%</span>` : "";
+  const norm = l.trade ? "Asking price for a trade" : l.lot ? "Several items, one price" :
+    l.below === null ? "Still learning the normal price" :
+    `${l.bundle ? "Usual PC price" : "Normal"} ${money(l.normal)}` + (l.below < 0 ? ` · ${-l.below}% over` : "");
+  const tags = [l.alerted && `<span class="tag alert">Alert sent</span>`, l.trade && `<span class="tag trade">For trade</span>`,
+    l.bundle && `<span class="tag">PC bundle</span>`, l.lot && `<span class="tag">Lot</span>`,
+    l.was && `<span class="tag drop">↓ ${money(l.was - l.price)}${l.dropped ? " " + ago(l.dropped) : ""}</span>`].filter(Boolean).join("");
+  return `<a class="card" href="${esc(l.url)}" target="_blank" rel="noopener">
+    <div class="pic">${l.image ? `<img src="${esc(l.image)}" alt="" loading="lazy">` : ""}<span>${l.image ? "" : "No photo"}</span>
+      ${off}<span class="src">${esc(l.source)}</span>
+      <button class="hide" data-id="${esc(l.id)}" aria-label="Hide this listing">${X}</button></div>
+    <div class="info">
+      <div class="price"><b>${money(l.price)}</b>${l.was ? `<span class="was">${money(l.was)}</span>` : ""}</div>
+      <div class="t">${esc(l.title)}</div>
+      <div class="norm ${deal ? "good" : ""}">${norm}</div>
+      ${tags ? `<div class="tags">${tags}</div>` : ""}
+      <div class="m">${ago(l.ts)} · ${esc(l.location || "Location not given")}</div>
+    </div></a>`;
+}
+
+function empty() {
+  if (!data.listings.length) return `<div class="empty">No listings yet. They'll show up here as the watcher finds them.</div>`;
+  const other = TABS.find(([k]) => k !== tab && scoped().some(l => inTab(l, k)));
+  return `<div class="empty">Nothing here${model || $("#q").value ? " for this search" : ""} yet.` +
+    (other ? `<br><button data-goto="${other[0]}">See ${other[1]}</button>` : "") + `</div>`;
+}
+
+// ---- search box and suggestions
+function showSugg() {
+  const q = $("#q").value, names = lookup(q), ul = $("#sugg");
+  const typed = tokens(q);
+  const bold = name => esc(name).replace(/[A-Za-z0-9]+/g, w => {
+    const t = typed.find(t => w.toLowerCase().startsWith(t));
+    return t ? `<b>${w.slice(0, t.length)}</b>${w.slice(t.length)}` : w; });
+  ul.innerHTML = names.length ? names.map((n, i) => {
+    const ls = data.listings.filter(l => l.search === n && !l.lot && !l.trade);
+    const low = ls.length ? " · from " + money(Math.min(...ls.map(l => l.price))) : "";
+    return `<li role="option" id="s${i}" data-name="${esc(n)}" aria-selected="${i === active}"><span>${bold(n)}</span><span class="n">${ls.length} listed${low}</span></li>`;
+  }).join("") : `<li class="none">No watched model matches. Showing listings whose title matches.</li>`;
+  ul.hidden = false; $("#q").setAttribute("aria-expanded", "true");
+  $("#q").setAttribute("aria-activedescendant", active >= 0 ? "s" + active : "");
+}
+function hideSugg() { $("#sugg").hidden = true; active = -1; $("#q").setAttribute("aria-expanded", "false"); }
+function pick(name) { model = name; $("#q").value = ""; $("#clear").hidden = true; hideSugg(); $("#q").blur(); render(); }
+
+$("#q").addEventListener("focus", () => { active = -1; showSugg(); });
+$("#q").addEventListener("input", () => { model = ""; active = -1; $("#clear").hidden = !$("#q").value; showSugg(); render(); });
+$("#q").addEventListener("keydown", e => {
+  const opts = [...$("#sugg").querySelectorAll("li[data-name]")];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    active = e.key === "ArrowDown" ? (active + 1 < opts.length ? active + 1 : -1) : (active < 0 ? opts.length - 1 : active - 1);
+    showSugg();
+  } else if (e.key === "Enter") {
+    e.preventDefault(); if (active >= 0 && opts[active]) pick(opts[active].dataset.name); else { hideSugg(); $("#q").blur(); }
+  } else if (e.key === "Escape") hideSugg();
+});
+$("#sugg").addEventListener("mousedown", e => e.preventDefault());  // keep focus so the click lands
+$("#sugg").addEventListener("click", e => { const li = e.target.closest("li[data-name]"); if (li) pick(li.dataset.name); });
+document.addEventListener("click", e => { if (!e.target.closest(".search")) hideSugg(); });
+$("#clear").addEventListener("click", () => { $("#q").value = ""; $("#clear").hidden = true; model = ""; render(); $("#q").focus(); });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.k; render(); } });
+$("#sort").addEventListener("change", render);
+document.querySelector(".bar").addEventListener("click", e => { if (e.target.closest("#unpick")) { model = ""; render(); } });
+
+$("#list").addEventListener("click", async e => {
+  const g = e.target.closest("[data-goto]"); if (g) { tab = g.dataset.goto; render(); return; }
+  const b = e.target.closest(".hide"); if (!b) return;
+  e.preventDefault();
+  b.disabled = true;
+  try {
+    await hideOne(b.dataset.id);
+    data.listings = data.listings.filter(l => l.id !== b.dataset.id); render();
+  } catch { b.disabled = false; $("#status").textContent = "Couldn't hide that one. Try again."; }
+});
+// a photo link that has expired falls back to the "No photo" panel
+$("#list").addEventListener("error", e => { if (e.target.tagName === "IMG") { e.target.nextElementSibling.textContent = "No photo"; e.target.remove(); } }, true);
+
+function status() { $("#status").textContent = loaded ? `${data.listings.length} listings · updated ${ago(loaded)}` : "Loading…"; }
+async function load() {
+  try {
+    data = await fetchData();
+    trie = buildTrie(data.models); loaded = data.asof || Date.now()/1000; render();
+    if (!$("#sugg").hidden) showSugg();
+  } catch { $("#status").textContent = OFFLINE; return; }
+  status();
+}
+load(); setInterval(load, 120000); setInterval(status, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+</script></body></html>
